@@ -13,7 +13,7 @@ related energy data through the read-only OilPriceAPI MCP inventory.
 Install the stable release:
 
 ```bash
-gemini extensions install https://github.com/OilpriceAPI/gemini-extension --ref v2.2.0
+gemini extensions install https://github.com/OilpriceAPI/gemini-extension --ref v2.3.0
 ```
 
 Or follow the default branch and accept stable updates:
@@ -46,14 +46,14 @@ Show an energy market snapshot and identify unavailable fields.
 What does OilPriceAPI say about refresh cadence and data rights?
 ```
 
-The extension pins `oilpriceapi-mcp@3.7.1`, starts it with `--scope read`, and
+The extension pins `oilpriceapi-mcp@3.9.0`, starts it with `--scope read`, and
 sets a 15-second Gemini MCP request timeout. Inspect the exact executable
 inventory:
 
 ```bash
-npx -y oilpriceapi-mcp@3.7.1 --list-tools --json
-npx -y oilpriceapi-mcp@3.7.1 --capabilities --json
-npx -y oilpriceapi-mcp@3.7.1 doctor --demo
+npx -y oilpriceapi-mcp@3.9.0 --list-tools --json
+npx -y oilpriceapi-mcp@3.9.0 --capabilities --json
+npx -y oilpriceapi-mcp@3.9.0 doctor --demo
 ```
 
 Common tools include:
@@ -86,12 +86,26 @@ Use `Authorization: Token YOUR_API_KEY` for direct REST requests. The extension
 passes the configured key only to the local MCP child process; it adds no hooks,
 analytics, or telemetry. Gemini CLI controls its own telemetry settings.
 
+## Ed25519 Verified Energy Prices & Billing Recovery
+
+- **Ed25519 signed price receipts:** OilPriceAPI signs eligible live responses
+  using Ed25519 (`X-OilPriceAPI-Signature`, `X-OilPriceAPI-Content-SHA256`,
+  `X-OilPriceAPI-Signature-Timestamp`, `X-OilPriceAPI-Key-Id`). Agents and
+  downstream auditors can verify receipts offline against
+  [OilPriceAPI JWKS](https://api.oilpriceapi.com/.well-known/jwks.json) or
+  online via `POST https://api.oilpriceapi.com/v1/verify`.
+- **One-time `$9` credit-pack recovery:** On HTTP 402 quota or payment gates,
+  preserve both the subscription upgrade link and any returned one-time `$9`
+  credit-pack checkout link (`credit_pack_checkout_url`) for instant recovery
+  without a recurring subscription.
+
 ## Recovery
 
 - Missing key: keyless facts and the bounded demo work; account-enabled tools
   explain how to configure a key.
 - HTTP 401: rotate the invalid or revoked key and retry.
-- HTTP 402/403: review the dataset entitlement and the returned access link.
+- HTTP 402/403: review the dataset entitlement and preserve the returned
+  subscription checkout or one-time `$9` credit-pack recovery link.
 - HTTP 429: follow returned quota/retry guidance without a retry loop.
 - Timeout or malformed upstream data: retry later; no value should be inferred.
 

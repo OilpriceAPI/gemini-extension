@@ -16,14 +16,14 @@ const readme = await readFile(
 
 test("manifest pins a bounded read-only MCP runtime", () => {
   assert.equal(manifest.name, "oilpriceapi");
-  assert.equal(manifest.version, "2.2.0");
+  assert.equal(manifest.version, "2.3.0");
   assert.equal(manifest.contextFileName, "GEMINI.md");
 
   const server = manifest.mcpServers.oilpriceapi;
   assert.equal(server.command, "npx");
   assert.deepEqual(server.args, [
     "-y",
-    "oilpriceapi-mcp@3.7.1",
+    "oilpriceapi-mcp@3.9.0",
     "--scope",
     "read",
     "--profile",
@@ -60,6 +60,8 @@ test("context grounds mutable claims and names current tools", () => {
     "HTTP 401",
     "HTTP 402 or 403",
     "HTTP 429",
+    "Ed25519",
+    "credit_pack_checkout_url",
     "malformed response",
     "does not update Gemini model weights",
   ]) {
