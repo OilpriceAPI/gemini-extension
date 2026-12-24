@@ -171,10 +171,10 @@ async function withClient(apiKey, callback) {
 test("Gemini manifest launches the exact read-only tool inventory", async () => {
   await withClient("", async (client) => {
     const listed = await client.listTools();
-    // 25 -> 32 on 3.0.0 -> 3.3.0; 32 -> 48 on 3.4.2 -> 3.7.1 (reviewed
-    // 2026-12-04: all 48 carry access="read" and readOnlyHint=true, zero write
-    // tools exposed).
-    assert.equal(listed.tools.length, 48);
+    // 25 -> 32 on 3.0.0 -> 3.3.0; 32 -> 48 on 3.4.2 -> 3.7.1; 48 -> 50 on
+    // 3.7.1 -> 3.9.0 (adds keyless OPA-EOW & OPA-OOW physical signal tools; all
+    // 50 carry access="read" and readOnlyHint=true, zero write tools exposed).
+    assert.equal(listed.tools.length, 50);
     assert.ok(listed.tools.some((tool) => tool.name === "opa_get_product_facts"));
     assert.ok(listed.tools.some((tool) => tool.name === "opa_get_price"));
     assert.ok(
