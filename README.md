@@ -13,7 +13,7 @@ related energy data through the read-only OilPriceAPI MCP inventory.
 Install the stable release:
 
 ```bash
-gemini extensions install https://github.com/OilpriceAPI/gemini-extension --ref v2.3.0
+gemini extensions install https://github.com/OilpriceAPI/gemini-extension --ref v2.4.0
 ```
 
 Or follow the default branch and accept stable updates:
@@ -46,14 +46,14 @@ Show an energy market snapshot and identify unavailable fields.
 What does OilPriceAPI say about refresh cadence and data rights?
 ```
 
-The extension pins `oilpriceapi-mcp@3.9.0`, starts it with `--scope read`, and
+The extension pins `oilpriceapi-mcp@3.10.0`, starts it with `--scope read`, and
 sets a 15-second Gemini MCP request timeout. Inspect the exact executable
 inventory:
 
 ```bash
-npx -y oilpriceapi-mcp@3.9.0 --list-tools --json
-npx -y oilpriceapi-mcp@3.9.0 --capabilities --json
-npx -y oilpriceapi-mcp@3.9.0 doctor --demo
+npx -y oilpriceapi-mcp@3.10.0 --list-tools --json
+npx -y oilpriceapi-mcp@3.10.0 --capabilities --json
+npx -y oilpriceapi-mcp@3.10.0 doctor --demo
 ```
 
 Common tools include:
